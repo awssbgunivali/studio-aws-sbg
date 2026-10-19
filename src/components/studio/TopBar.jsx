@@ -104,7 +104,7 @@ export function UserMenu() {
   );
 }
 
-// Barra superior do estúdio: formato do projeto; à direita, templates, IA, desfazer/refazer,
+// Barra superior do studio: formato do projeto; à direita, templates, IA, desfazer/refazer,
 // menu do projeto (nuvem/arquivo), pré-visualizar ou apresentar, Exportar e a conta.
 export default function TopBar({ onOpenTemplates, onOpenShortcuts, onOpenPreview, onOpenPublish, onOpenCloud, onOpenEvents, onPresent, onOpenCertificates, onHome }) {
   const { cloudStatus, autoCloud, setAutoCloud, mode, undo, redo, canUndo, canRedo, clearProject, saveProjectFile, openProjectFile, saveStatus, cloudId, cloudBusy, saveToCloud } = useAppState();

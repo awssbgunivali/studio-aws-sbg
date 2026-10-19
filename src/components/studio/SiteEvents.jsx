@@ -84,7 +84,7 @@ export default function SiteEvents({ open, onClose }) {
             <ul className="divide-y divide-ui-line">{past.map((ev) => <Row key={ev.id} ev={ev} />)}</ul>
           </section>
         )}
-        <p className="ui-hint !mt-4">Dica: no painel do site, cada evento agora tem horário, palestrantes (nome, cargo, tema, LinkedIn) e programação. Quanto mais completo, mais o estúdio preenche sozinho.</p>
+        <p className="ui-hint !mt-4">Dica: no painel do site, cada evento agora tem horário, palestrantes (nome, cargo, tema, LinkedIn) e programação. Quanto mais completo, mais o studio preenche sozinho.</p>
       </div>
     </Dialog>
   );

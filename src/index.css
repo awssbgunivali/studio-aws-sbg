@@ -291,7 +291,7 @@ body {
 /* ------------------------------------------------------------------ Telas de acesso (login)
    Mesmo design system do site do AWS SBG Univali: grade de células quadradas (--cell), linhas
    da grade no fundo, painéis mesclados, títulos em mono e botões em bloco de 1 célula. Escopo
-   próprio (.sbg-auth) para não misturar com o chrome escuro do estúdio. */
+   próprio (.sbg-auth) para não misturar com o chrome escuro do studio. */
 .sbg-auth {
   --cols: 8;
   --cell: calc(100vw / 8);

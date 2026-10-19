@@ -3,7 +3,7 @@ import { currentGroup, gid } from './group';
 import { n8nHeaders } from './n8nAuth';
 import { countHashtags } from '../utils/caption';
 
-// Publicação nas redes (Instagram e LinkedIn) a partir do Estúdio. O Estúdio exporta os slides, envia as mídias ao
+// Publicação nas redes (Instagram e LinkedIn) a partir do Studio. O Studio exporta os slides, envia as mídias ao
 // bucket público "social" (na pasta do grupo) e grava um post na fila do grupo (tabela social_posts, só core/líder).
 // Um workflow externo (n8n, opcional: veja docs/PUBLICAR-REDES.md) publica o que venceu e devolve o resultado na
 // própria linha; as chaves das redes ficam só nele. Tabela: supabase-aws-sbg, 20261110000000_studio.sql.
@@ -21,7 +21,7 @@ export const PUBLISH_WEBHOOK_URL = import.meta.env.VITE_N8N_PUBLISH_WEBHOOK_URL 
 /**
  * A publicação automática usa as contas de rede social de UM workflow n8n (as chaves ficam lá). Para um grupo não
  * publicar nas contas de outro, `VITE_PUBLISH_GROUPS` lista os endereços (slugs) dos grupos autorizados, separados por
- * vírgula; vazio = todos os grupos deste Estúdio (certo quando só há um grupo ou quando as contas são compartilhadas).
+ * vírgula; vazio = todos os grupos deste Studio (certo quando só há um grupo ou quando as contas são compartilhadas).
  */
 export function publishEnabled(group = currentGroup()) {
   const allowed = (import.meta.env.VITE_PUBLISH_GROUPS || '').split(',').map((s) => s.trim()).filter(Boolean);

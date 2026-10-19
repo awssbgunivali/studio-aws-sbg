@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 import { gid } from './group';
 import { withProfile } from './eventData';
 
-// Eventos do GRUPO em uso, cadastrados no painel do site (tabela public.events). O estúdio usa
+// Eventos do GRUPO em uso, cadastrados no painel do site (tabela public.events). O studio usa
 // esses dados para preencher os materiais: capa, palestrantes, agenda, tela de espera e a capa
 // da apresentação — em vez de digitar tudo de novo.
 

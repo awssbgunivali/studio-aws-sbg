@@ -1,7 +1,7 @@
-# Estúdio no Claude (servidor MCP)
+# Studio no Claude (servidor MCP)
 
-Com o Estúdio conectado, qualquer pessoa do **líder ou core team** pede no Claude e ele monta o carrossel direto no
-Estúdio, como rascunho, e devolve o link para abrir, revisar e exportar:
+Com o Studio conectado, qualquer pessoa do **líder ou core team** pede no Claude e ele monta o carrossel direto no
+Studio, como rascunho, e devolve o link para abrir, revisar e exportar:
 
 > "Cria um carrossel de Conteúdo sobre AWS Lambda em 5 slides, seguindo a mesma linha do último que fizemos."
 >

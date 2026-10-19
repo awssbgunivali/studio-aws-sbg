@@ -21,7 +21,7 @@ function pickGroup(groups) {
 }
 
 // Sessão do Supabase (login com GitHub/Google, igual ao site) + perfil + os grupos em que a pessoa tem cargo no
-// Estúdio. O cargo (`profile.role`) é o cargo NO GRUPO em uso, lido do banco a cada login: mudar o cargo no painel do
+// Studio. O cargo (`profile.role`) é o cargo NO GRUPO em uso, lido do banco a cada login: mudar o cargo no painel do
 // site vale no próximo acesso. Trocar de grupo recarrega a página (o app inteiro recomeça no outro grupo).
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);

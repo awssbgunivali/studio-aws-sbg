@@ -74,7 +74,7 @@ export async function buildPdf(blobs, width, height) {
 /**
  * PowerPoint (.pptx) com um slide por imagem, no tamanho 16:9, e as notas do apresentador nas
  * anotações de cada slide. Fiel ao visual (é o próprio card), mas o texto não fica editável no
- * PowerPoint — para editar, volte ao estúdio.
+ * PowerPoint — para editar, volte ao studio.
  */
 export async function buildPptx(slides, blobs, { title, author } = {}) {
   const { default: PptxGenJS } = await import('pptxgenjs');

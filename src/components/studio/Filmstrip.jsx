@@ -9,7 +9,7 @@ import SlideThumb from './SlideThumb';
 
 const THUMB_H = 96;
 
-// Faixa de slides na base do estúdio (como a linha do tempo de um editor): miniaturas reais,
+// Faixa de slides na base do studio (como a linha do tempo de um editor): miniaturas reais,
 // arrastar para reordenar, duplicar/excluir no hover e "Adicionar" com o tipo de slide.
 export default function Filmstrip() {
   const { mode, slides, currentSlideIndex, setCurrentSlideIndex, addSlide, duplicateSlide, deleteSlide, reorderSlides, moveSlide, globalSettings, registerSlideNode } = useAppState();

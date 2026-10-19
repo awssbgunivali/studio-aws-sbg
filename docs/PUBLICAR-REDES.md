@@ -1,10 +1,10 @@
-# Publicar nas redes pelo Estúdio: configuração
+# Publicar nas redes pelo Studio: configuração
 
 > **Importante (vários grupos):** as chaves do Instagram e do LinkedIn ficam em UM workflow do n8n, então ele publica
 > nas contas de UM grupo. A fila é separada por grupo (`social_posts.group_id`); por isso (1) o nó que lê a fila no n8n
 > **precisa filtrar** `group_id = <id do seu grupo>` (senão ele publicaria posts de outros grupos nas suas contas) e
-> (2) use `VITE_PUBLISH_GROUPS=<endereço do seu grupo>` no Estúdio para só esse grupo ver o botão **Publicar**. Outros
-> grupos podem montar o próprio n8n e o próprio Estúdio, ou publicar à mão: o resto do Estúdio não depende disso.
+> (2) use `VITE_PUBLISH_GROUPS=<endereço do seu grupo>` no Studio para só esse grupo ver o botão **Publicar**. Outros
+> grupos podem montar o próprio n8n e o próprio Studio, ou publicar à mão: o resto do Studio não depende disso.
 
 O Studio publica carrosséis no **Instagram** e na **página do LinkedIn** do grupo, agora ou agendado
 (botão **Publicar** na barra de cima, só para líder e core team). Ele exporta os slides, envia as
@@ -138,7 +138,7 @@ O core team **não publica direto**: o botão vira **Enviar para aprovação** (
    pode **reenviar**.
 3. O **líder** continua publicando e agendando direto, sem aprovação.
 
-A aprovação já vem na migration do Estúdio. A função de e-mail `notify-publication` (`npm run functions:deploy` no
+A aprovação já vem na migration do Studio. A função de e-mail `notify-publication` (`npm run functions:deploy` no
 repositório do Supabase) usa o servidor de e-mail **do grupo** (Dashboard → Comunicados); opcional `SITE_URL` para o
 link do painel no e-mail. Quem pode aprovar é garantido pelo banco, não só pela tela.
 
@@ -148,7 +148,7 @@ Os endereços do n8n (`generate-carousel`, que também faz a legenda, e `publish
 
 - O Studio manda, em cada chamada, o token de login do Supabase (JWT) no cabeçalho `Authorization: Bearer …`.
 - No n8n, o primeiro passo de cada workflow ("Validar Login") pergunta ao Supabase quem é essa pessoa
-  (`rpc/studio_role`, que usa o próprio token). Sem token, token inventado, token vencido ou sem cargo no estúdio:
+  (`rpc/studio_role`, que usa o próprio token). Sem token, token inventado, token vencido ou sem cargo no studio:
   resposta **401** e nada é processado (a IA não é chamada e nada é publicado).
 - `generate-carousel`: líder, core team e palestrante. `publish-post`: só líder e core team.
 - Nenhum segredo novo para guardar: a validação é do próprio Supabase, e o token vence sozinho (1 hora, renovado

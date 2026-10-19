@@ -56,7 +56,7 @@ function Header({ workspace, onWorkspace, section, onSection }) {
       <KCell c={2} s={[1, Math.max(1, 11 - 2 * n), 21 - 2 * n - 1]} rows={1} panel show={[false, n < 5, true]}>
         <button type="button" onClick={goHub} className="w-full h-full flex items-center px-4 k-label text-[14px] tracking-[0.02em] text-white whitespace-nowrap overflow-hidden hover:[--k-fill:var(--k-hover)]" title="Início">
           <span className="hidden xl:inline">AWS Student Builder Group</span><span className="xl:hidden">AWS SBG</span>
-          <span className="ml-2" style={{ color: 'var(--k-primary)' }}>{groupBrand().short}</span><span className="k-muted ml-2">· Estúdio</span>
+          <span className="ml-2" style={{ color: 'var(--k-primary)' }}>{groupBrand().short}</span><span className="k-muted ml-2">· Studio</span>
         </button>
       </KCell>
       {tabs.map((t, i) => (
@@ -526,7 +526,7 @@ export default function Home({ onEnter, workspace, onWorkspace, section: section
             <KText c={MAIN_C} s={[8, 12, 14]} cell={cell} roomy>
               <p className="k-cellh flex items-center k-eyebrow">Studio</p>
               <h1 className="k-display">{first ? `Olá, ${first}` : 'Bem-vindo'}</h1>
-              <p className="k-muted text-[15px] leading-relaxed max-w-xl pt-3">O estúdio do {groupBrand().name}: crie os materiais do grupo, organize por projeto{isStaff ? ' e combine as tarefas da equipe' : ''}. Escolha por onde começar.</p>
+              <p className="k-muted text-[15px] leading-relaxed max-w-xl pt-3">O studio do {groupBrand().name}: crie os materiais do grupo, organize por projeto{isStaff ? ' e combine as tarefas da equipe' : ''}. Escolha por onde começar.</p>
             </KText>
             <KSpacer />
             {continueBar && <>{continueBar}<KSpacer /></>}

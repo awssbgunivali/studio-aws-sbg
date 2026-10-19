@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Estúdio do AWS Student Builder Groups: editor visual de carrosséis, apresentações, certificados e página de links, com publicação no Instagram e LinkedIn. Um app para vários grupos, cada um só com os próprios dados.",
+  "description": "Studio do AWS Student Builder Groups: editor visual de carrosséis, apresentações, certificados e página de links, com publicação no Instagram e LinkedIn. Um app para vários grupos, cada um só com os próprios dados.",
   "license": "MIT",
   "repository": {
     "type": "git",

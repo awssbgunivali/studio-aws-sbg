@@ -1,11 +1,11 @@
-// Servidor MCP do Estúdio: o Claude cria materiais (carrosséis) direto no Estúdio, em nome de quem gerou o token e
+// Servidor MCP do Studio: o Claude cria materiais (carrosséis) direto no Studio, em nome de quem gerou o token e
 // SÓ no grupo do token (studio_mcp_tokens.group_id): cada pessoa gera um token por grupo.
 // Protocolo MCP por HTTP "streamable", sem sessão: cada POST traz uma mensagem JSON-RPC (ou um lote) e a resposta
 // volta em JSON. Sem SSE (GET responde 405), o que basta para ferramentas que respondem na hora.
 //
 // Autenticação: token pessoal gerado no Studio (Conta > Conectar ao Claude), enviado como
 // "Authorization: Bearer <token>" ou "?token=<token>" na URL (o conector do claude.ai só aceita a URL).
-// O banco guarda só o hash (studio_mcp_tokens). A função usa a chave de serviço, então as regras de cargo do Estúdio
+// O banco guarda só o hash (studio_mcp_tokens). A função usa a chave de serviço, então as regras de cargo do Studio
 // são repetidas aqui, sempre pelo cargo da pessoa NO GRUPO do token: palestrante só apresentação, líder/core os outros
 // formatos; ver e ler seguem o RLS de studio_projects (dono, ou líder/core nos arquivos da equipe que não são
 // apresentação). Cada chamada recebe `user.repo`, um repositório já preso ao grupo: nada de outro grupo aparece.
@@ -22,7 +22,7 @@ const STAFF = ['core', 'leader'];
 const STUDIO_ROLES = ['speaker', 'core', 'leader'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const INSTRUCTIONS = `Servidor do Estúdio do seu grupo do AWS Student Builder Groups: cria materiais que abrem prontos no Studio, com texto E design: carrosséis (Conteúdo, Evento),
+const INSTRUCTIONS = `Servidor do Studio do seu grupo do AWS Student Builder Groups: cria materiais que abrem prontos no Studio, com texto E design: carrosséis (Conteúdo, Evento),
 banner do grupo, tela de espera, apresentação de palestra, banner do Meetup e certificado. Os campos de cada formato vêm de listar_opcoes.
 Fluxo: 1) listar_opcoes (tipos de slide, campos, visuais prontos, estilos, cores e opções de foto);
 2) carrossel de Evento: listar_eventos e passe o "evento_id" em criar_material. O servidor preenche sozinho, com os dados do site,
@@ -200,13 +200,12 @@ export function supabaseRepo(db) {
     async touchToken(id) {
       await db.from('studio_mcp_tokens').update({ last_used_at: new Date().toISOString() }).eq('id', id);
     },
-    /** Nome e cargo da pessoa NO GRUPO (o administrador da plataforma age como líder em qualquer grupo) */
+    /** Nome e cargo da pessoa NO GRUPO (só o cargo de verdade: o administrador da plataforma não entra por aqui) */
     async getMember(groupId, userId) {
       const { data: profile } = await db.from('profiles').select('id, full_name').eq('id', userId).maybeSingle();
       if (!profile) return null;
-      const { data: admin } = await db.from('platform_admins').select('user_id').eq('user_id', userId).maybeSingle();
       const { data: member } = await db.from('group_members').select('role').eq('group_id', groupId).eq('user_id', userId).maybeSingle();
-      return { id: profile.id, full_name: profile.full_name, role: admin ? 'leader' : member?.role ?? null };
+      return { id: profile.id, full_name: profile.full_name, role: member?.role ?? null };
     },
     /** Todo o resto do acesso ao banco, preso a um grupo */
     forGroup: (groupId) => groupRepo(db, groupId),
@@ -294,11 +293,11 @@ export function createMcpHandler({ repo, project, studioUrl = '', supabaseUrl = 
     const url = new URL(req.url);
     const header = req.headers.get('Authorization') || '';
     const token = (header.match(/^Bearer\s+(.+)$/i)?.[1] || url.searchParams.get('token') || '').trim();
-    if (!token) return { error: 'Falta o token. Gere um no Estúdio (menu da conta > Conectar ao Claude).' };
+    if (!token) return { error: 'Falta o token. Gere um no Studio (menu da conta > Conectar ao Claude).' };
     const row = await repo.findToken(await hashToken(token));
-    if (!row || row.revoked_at) return { error: 'Token inválido ou revogado. Gere outro no Estúdio.' };
+    if (!row || row.revoked_at) return { error: 'Token inválido ou revogado. Gere outro no Studio.' };
     const member = await repo.getMember(row.group_id, row.user_id);
-    if (!member || !STUDIO_ROLES.includes(member.role)) return { error: 'Sua conta não tem mais acesso ao Estúdio deste grupo.' };
+    if (!member || !STUDIO_ROLES.includes(member.role)) return { error: 'Sua conta não tem mais acesso ao Studio deste grupo.' };
     repo.touchToken(row.id).catch(() => {});
     return { user: { id: member.id, name: member.full_name || '', role: member.role, staff: STAFF.includes(member.role), groupId: row.group_id, repo: repo.forGroup(row.group_id) } };
   }

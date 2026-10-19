@@ -188,7 +188,7 @@ function Workspaces() {
   return <Studio onHome={() => setView('home')} />;
 }
 
-// Só entra no estúdio quem tem cargo com acesso em algum grupo (lib/access.js). O `key` recria o estado ao trocar de
+// Só entra no studio quem tem cargo com acesso em algum grupo (lib/access.js). O `key` recria o estado ao trocar de
 // conta ou de grupo, e cada conta+grupo tem o próprio rascunho salvo no navegador.
 function Gate() {
   const { status, profile, group, access } = useAuth();

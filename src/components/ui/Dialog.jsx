@@ -51,7 +51,7 @@ export function useConfirm() {
 }
 
 // `await confirm({ title, description, confirmLabel, danger })` → true/false. Substitui o
-// window.confirm (feio, bloqueante e sem contexto) por um diálogo no visual do estúdio.
+// window.confirm (feio, bloqueante e sem contexto) por um diálogo no visual do studio.
 export function ConfirmProvider({ children }) {
   const [state, setState] = useState(null);
   const resolver = useRef(null);

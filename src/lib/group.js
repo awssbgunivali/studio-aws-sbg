@@ -1,4 +1,4 @@
-// Grupo em uso no Estúdio. Cada pessoa pode ter cargo em vários grupos (líder de um, core de outro...) e escolhe
+// Grupo em uso no Studio. Cada pessoa pode ter cargo em vários grupos (líder de um, core de outro...) e escolhe
 // em qual trabalhar; tudo que o app lê ou grava (projetos, tarefas, links, posts...) pertence a esse grupo.
 // O AuthProvider guarda a escolha aqui, para as funções de lib/ não precisarem receber o grupo a cada chamada.
 let current = null;

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="public/studio-icon.svg" alt="Estúdio AWS SBG" width="72" />
+<img src="public/studio-icon.svg" alt="Studio AWS SBG" width="72" />
 
-# Estúdio · AWS Student Builder Groups
+# Studio · AWS Student Builder Groups
 
-**O estúdio de criação do seu AWS Student Builder Group:** carrosséis, banners, apresentações, certificados e página de links, com **publicação direta no Instagram e no LinkedIn**. Tudo no navegador. Um só app para **vários grupos**: cada grupo vê e edita só o que é dele.
+**O studio de criação do seu AWS Student Builder Group:** carrosséis, banners, apresentações, certificados e página de links, com **publicação direta no Instagram e no LinkedIn**. Tudo no navegador. Um só app para **vários grupos**: cada grupo vê e edita só o que é dele.
 
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
@@ -29,9 +29,9 @@
 
 ## O que é
 
-Um estúdio "o que você vê é o que sai" (WYSIWYG) para o time de cada grupo AWS SBG produzir todo o material sem depender de ferramenta de design: divulgação de eventos, conteúdo educativo sobre AWS e nuvem, banner para mural, tela de espera do evento, slides de palestra, certificados e a página de links do grupo.
+Um studio "o que você vê é o que sai" (WYSIWYG) para o time de cada grupo AWS SBG produzir todo o material sem depender de ferramenta de design: divulgação de eventos, conteúdo educativo sobre AWS e nuvem, banner para mural, tela de espera do evento, slides de palestra, certificados e a página de links do grupo.
 
-Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center (e do [site](https://github.com/HenriqZimer/site-aws-sbg)): o que você monta no estúdio tem o mesmo visual do site.
+Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center (e do [site](https://github.com/HenriqZimer/site-aws-sbg)): o que você monta no studio tem o mesmo visual do site.
 
 - **Sem instalar nada**: roda no navegador; projetos salvos na nuvem automaticamente.
 - **Mesmas contas do site**: login por GitHub/Google no mesmo Supabase, com os cargos que o líder define **em cada grupo**.
@@ -75,7 +75,7 @@ Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center
 
 ## Vários grupos
 
-Quem tem cargo em mais de um grupo (líder de um, core team de outro...) escolhe **o grupo em uso** no menu da conta; a página recarrega naquele grupo, e o cargo vale **no grupo**. O administrador da plataforma age como líder em todos.
+Quem tem cargo em mais de um grupo (líder de um, core team de outro...) escolhe **o grupo em uso** no menu da conta; a página recarrega naquele grupo, e o cargo vale **no grupo**. O seletor lista só os grupos em que a pessoa tem cargo: o administrador da plataforma não vira líder de todos (para mexer num grupo no Studio, ele precisa ser líder ou core dele).
 
 | O que é do grupo | Como fica separado |
 |------------------|--------------------|
@@ -109,7 +109,7 @@ O Studio abre numa **tela inicial** com todos os arquivos, pastas (Projetos) e a
 
 ## Studio no Claude (MCP)
 
-Líder e core team conectam o Estúdio ao Claude (menu da conta > **Conectar ao Claude**, um token por grupo) e pedem os carrosséis em
+Líder e core team conectam o Studio ao Claude (menu da conta > **Conectar ao Claude**, um token por grupo) e pedem os carrosséis em
 linguagem natural: o Claude monta o material aqui, como rascunho, seguindo o estilo do anterior ou variando, e manda o
 link. Detalhes, publicação da função e conexão: [docs/MCP.md](docs/MCP.md).
 
@@ -124,7 +124,7 @@ Studio ─ exporta slides ─▶ Supabase (fila + imagens) ─▶ n8n (a cada mi
 ```
 
 - **Segurança dos webhooks**: o n8n valida o token de login (JWT) de quem pede e só aceita líder e core team.
-- **Um n8n por conta de rede social**: as chaves do Instagram e do LinkedIn ficam no workflow, não no banco. Hoje o app aponta para **um** workflow (`VITE_N8N_*`), então a publicação automática serve a quem hospeda o Estúdio para um grupo ou para grupos que dividem as mesmas contas. A fila de cada grupo já é separada (`social_posts.group_id`); um workflow por grupo é o próximo passo. O resto do Estúdio não depende do n8n.
+- **Um n8n por conta de rede social**: as chaves do Instagram e do LinkedIn ficam no workflow, não no banco. Hoje o app aponta para **um** workflow (`VITE_N8N_*`), então a publicação automática serve a quem hospeda o Studio para um grupo ou para grupos que dividem as mesmas contas. A fila de cada grupo já é separada (`social_posts.group_id`); um workflow por grupo é o próximo passo. O resto do Studio não depende do n8n.
 - **Marcar com `@`**: a barra **Marcar**, abaixo da legenda, guarda perfis (parceiros, palestrantes) e coloca o `@usuario` no cursor com um clique. No Instagram o `@usuario` na legenda já vira menção. No LinkedIn só marca se o perfil tiver o **ID da página**: aí o Studio troca por `@[Nome](urn:li:organization:ID)` ao publicar. Pessoas (não páginas) e marcação na foto não são suportadas pela API.
 - **Legenda com IA**: o mesmo workflow do n8n gera a legenda a partir dos slides.
 
@@ -132,14 +132,14 @@ Configuração (contas, tokens, n8n): **[docs/PUBLICAR-REDES.md](docs/PUBLICAR-R
 
 ## Integração com o site
 
-O Estúdio e o [site](https://github.com/HenriqZimer/site-aws-sbg) são dois apps sobre o **mesmo projeto Supabase** ([supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg)):
+O Studio e o [site](https://github.com/HenriqZimer/site-aws-sbg) são dois apps sobre o **mesmo projeto Supabase** ([supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg)):
 
-- **Evento do site**: escolha um evento cadastrado no Dashboard e o estúdio preenche capa, um slide por palestrante (com foto e LinkedIn), agenda e tela de espera.
+- **Evento do site**: escolha um evento cadastrado no Dashboard e o studio preenche capa, um slide por palestrante (com foto e LinkedIn), agenda e tela de espera.
 - **Apoiadores dinâmicos**: quem é cadastrado em *Apoiadores* no Dashboard entra sozinho no slide de apoiadores dos carrosséis; dá para somar logos avulsas.
 - **Fotos e assets**: a galeria do site também é a biblioteca de imagens do Studio (inclusive o que fica fora da galeria pública).
 - **Perfil**: apresentações novas já saem com nome, foto, cargo e contatos de quem está logado.
 - **Meus materiais**: **Exportar → Enviar para o meu painel** manda PDF, PowerPoint e imagens para um bucket privado; no site, em *Dashboard → Meus materiais do Studio*, a pessoa baixa e reabre o projeto (`?projeto=<id>`).
-- **Certificados por e-mail**: pela Edge Function `send-certificate` (SMTP via Nodemailer; a senha fica nos *secrets* do Supabase).
+- **E-mail (certificados e avisos)**: usa o MESMO servidor de e-mail que o líder já configurou no site (*Dashboard → Comunicados*), um por grupo. Não há nada para configurar de novo no Studio; a senha fica criptografada no banco e só as Edge Functions a leem.
 - **Login único** entre os dois com `VITE_AUTH_COOKIE_DOMAIN`.
 
 ## Tecnologias
@@ -192,7 +192,7 @@ npm run dev            # http://localhost:5173
 
 Todas as `VITE_*` entram no código publicado: use só valores públicos. No Supabase, em **Authentication → URL Configuration → Redirect URLs**, adicione o endereço onde o Studio roda.
 
-O banco (grupos, cargos, `studio_projects`, pastas, tarefas, `social_posts`, links...) vem das migrations do repositório [supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg): aplique **todas** (`npm run db:push` lá), em especial `20261110000000_studio.sql`, e publique as funções `send-certificate`, `notify-publication` e `studio-mcp`. Quem usa o Estúdio precisa de um cargo (líder, core ou palestrante) em algum grupo; o líder dá o cargo no Dashboard do site.
+O banco (grupos, cargos, `studio_projects`, pastas, tarefas, `social_posts`, links...) vem das migrations do repositório [supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg): aplique **todas** (`npm run db:push` lá), em especial `20261110000000_studio.sql`, e publique as funções `send-certificate`, `notify-publication` e `studio-mcp`. Quem usa o Studio precisa de um cargo (líder, core ou palestrante) em algum grupo; o líder dá o cargo no Dashboard do site.
 
 ## Deploy na AWS
 

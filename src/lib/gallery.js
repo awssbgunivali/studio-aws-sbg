@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 import { gid } from './group';
 
 // Galeria do GRUPO em uso (tabela gallery_photos + bucket público "gallery", pasta <id do grupo>/) usada como
-// biblioteca de assets do Estúdio. show_on_site = true aparece também na galeria pública do site; false é só
+// biblioteca de assets do Studio. show_on_site = true aparece também na galeria pública do site; false é só
 // asset do Studio (badge, logo...). A RLS deixa quem usa o Studio ler tudo; enviar e apagar é
 // só para core/líder (is_staff), como no painel do site.
 
@@ -12,7 +12,7 @@ const MAX_SIDE = 1600;
 export const GALLERY_FILTERS = [
   { id: 'all', label: 'Tudo' },
   { id: 'site', label: 'Fotos do site' },
-  { id: 'assets', label: 'Só Studio' },
+  { id: 'assets', label: 'Studio' },
   { id: 'brand', label: 'Marca' },
 ];
 

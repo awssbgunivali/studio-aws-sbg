@@ -6,7 +6,7 @@ pela licença MIT). Confira os termos de uso da Amazon antes de publicar qualque
 
 ## Sem os arquivos (padrão)
 
-O Estúdio funciona normalmente: usa **Inter** e **IBM Plex Mono** (fontes abertas, carregadas do Google Fonts), os
+O Studio funciona normalmente: usa **Inter** e **IBM Plex Mono** (fontes abertas, carregadas do Google Fonts), os
 ícones desenhados em pixel art do próprio código e **não coloca a logo da AWS** nos cards (a imagem some, sem erro).
 
 ## Com os arquivos (se você tem direito de usá-los)

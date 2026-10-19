@@ -1,0 +1,44 @@
+{
+  "name": "studio-aws-sbg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Estúdio do AWS Student Builder Groups: editor visual de carrosséis, apresentações, certificados e página de links, com publicação no Instagram e LinkedIn. Um app para vários grupos, cada um só com os próprios dados.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HenriqZimer/studio-aws-sbg.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "build:mcp": "node scripts/build-mcp.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "fflate": "^0.8.3",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.50.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^30.0.1",
+    "oxlint": "^1.86.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "image-size": "^2.0.4"
+  }
+}

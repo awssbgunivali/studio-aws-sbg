@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/studio-icon.svg" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estúdio · AWS Student Builder Groups</title>
+    <meta name="description" content="Estúdio para criar carrosséis, banners, apresentações e certificados do seu grupo AWS Student Builder Group." />
+    <meta name="theme-color" content="#161b22" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Fontes: o app usa Inter e IBM Plex Mono (abertas, carregadas abaixo). A Amazon Ember e os ícones do kit são da
+         Amazon e NÃO vêm neste repositório; se você tem direito de usá-las, veja docs/MARCA.md (os @font-face entram aqui). -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <!-- Inter / IBM Plex Mono: fallback e opção do seletor de fonte. O CSS entra depois do load (public/load-fonts.js, mesma
+         origem por causa do CSP script-src 'self'), então não bloqueia a primeira pintura. -->
+    <script src="/load-fonts.js" defer></script>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet"></noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

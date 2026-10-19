@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+/* Amazon Ember (Display e Mono): as @font-face ficam em index.html (a URL do bucket "brand" usa a variável
+   VITE_SUPABASE_URL, que o CSS não enxerga). Sem as fontes, a pilha cai no Inter / IBM Plex Mono. */
+
+/* ------------------------------------------------------------------ Studio (UI do editor)
+   Chrome escuro e neutro (levemente puxado para o azul da marca) para o canvas colorido ser a
+   coisa mais clara da tela. Um único acento (o azul do site) só em ação principal, seleção e
+   foco. Os cards exportados NÃO usam nada daqui — eles têm o próprio design (data/theme.js). */
+@theme {
+  /* Identidade do kit AWS Builder Center / site do AWS SBG Univali: tinta #161d26, linhas #2f3742, roxo #ad5cff,
+     Amazon Ember (Display no texto, Mono nos títulos) e cantos retos, como as células da grade */
+  --color-ui-0: #10151c;   /* fundo do palco (em volta do canvas) */
+  --color-ui-1: #161d26;   /* painéis e barras */
+  --color-ui-2: #1d2631;   /* campos, itens elevados */
+  --color-ui-3: #26303c;   /* hover */
+  --color-ui-line: #2f3742;
+  --color-ui-line-strong: #46505d;
+  --color-ui-text: #ffffff;
+  --color-ui-muted: #c3c8d0;
+  --color-ui-faint: #a3a8b3;
+  --color-ui-accent: #ad5cff;
+  --color-ui-accent-hover: #bd7dff;
+  --color-ui-accent-ink: #161d26;
+  --color-ui-accent-soft: rgb(173 92 255 / 0.16);
+  --color-ui-danger: #ff7a7a;
+  --color-ui-danger-soft: rgb(255 122 122 / 0.14);
+  --color-ui-success: #00e582;
+
+  --font-ui: 'Amazon Ember Display', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui-mono: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Cantos retos (só o que é redondo de propósito, como a foto de perfil, usa rounded-full) */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+/* Escala semântica de camadas (nada de z-index arbitrário) */
+:root {
+  --z-sticky: 10;
+  --z-popover: 30;
+  --z-sheet: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--color-ui-0);
+  color: var(--color-ui-text);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Rótulo de campo */
+  .ui-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ui-muted);
+  }
+  .ui-hint {
+    margin-top: 0.375rem;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    color: var(--color-ui-faint);
+  }
+
+  /* Campos de texto / select */
+  .ui-input {
+    width: 100%;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0 0.625rem;
+    border-radius: 0;
+    border: 1px solid var(--color-ui-line);
+    background: var(--color-ui-2);
+    color: var(--color-ui-text);
+    font-size: 0.8125rem;
+    transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+  }
+  textarea.ui-input { height: auto; padding: 0.5rem 0.625rem; line-height: 1.5; resize: vertical; min-height: 4.5rem; }
+  select.ui-input {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23a8afbd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+  }
+  .ui-input::placeholder { color: var(--color-ui-faint); }
+  .ui-input:hover { border-color: var(--color-ui-line-strong); }
+  .ui-input:focus { outline: none; border-color: var(--color-ui-accent); box-shadow: 0 0 0 3px var(--color-ui-accent-soft); }
+
+  /* Botões: um formato só, variações por cor */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-ui-text);
+    background: var(--color-ui-2);
+    border: 1px solid var(--color-ui-line);
+    transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
+    cursor: pointer;
+  }
+  .ui-btn:hover { background: var(--color-ui-3); }
+  .ui-btn:active { transform: translateY(1px); }
+  .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .ui-btn-primary { background: var(--color-ui-accent); border-color: transparent; color: var(--color-ui-accent-ink); }
+  .ui-btn-primary:hover { background: var(--color-ui-accent-hover); }
+  .ui-btn-ghost { background: transparent; border-color: transparent; color: var(--color-ui-muted); }
+  .ui-btn-ghost:hover { background: var(--color-ui-2); color: var(--color-ui-text); }
+  .ui-btn-danger { background: transparent; border-color: var(--color-ui-line); color: var(--color-ui-danger); }
+  .ui-btn-danger:hover { background: var(--color-ui-danger-soft); border-color: transparent; }
+  .ui-btn-sm { height: 1.875rem; padding: 0 0.625rem; font-size: 0.75rem; }
+
+  /* Botão só de ícone (sempre com aria-label + title) */
+  .ui-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 0;
+    color: var(--color-ui-muted);
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .ui-icon-btn:hover { background: var(--color-ui-2); color: var(--color-ui-text); }
+  .ui-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; background: transparent; }
+  .ui-icon-btn[aria-pressed='true'] { background: var(--color-ui-accent-soft); color: var(--color-ui-accent); }
+  .ui-icon-btn-sm { width: 1.875rem; height: 1.875rem; }
+
+  /* Controle segmentado (modos, abas) */
+  .ui-segmented {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 0;
+    background: var(--color-ui-0);
+    border: 1px solid var(--color-ui-line);
+  }
+  .ui-segmented > button {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 1.875rem;
+    padding: 0 0.625rem;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ui-muted);
+    white-space: nowrap;
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .ui-segmented > button:hover { color: var(--color-ui-text); }
+  .ui-segmented > button[aria-pressed='true'],
+  .ui-segmented > button[aria-selected='true'] { background: var(--color-ui-3); color: var(--color-ui-text); }
+
+  /* Menus suspensos */
+  .ui-menu {
+    position: absolute;
+    z-index: var(--z-popover);
+    min-width: 13rem;
+    padding: 0.3125rem;
+    border-radius: 0;
+    background: var(--color-ui-2);
+    border: 1px solid var(--color-ui-line-strong);
+    box-shadow: 0 12px 28px -10px oklch(0 0 0 / 0.7);
+    animation: ui-pop 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ui-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: left;
+    color: var(--color-ui-text);
+    cursor: pointer;
+  }
+  .ui-menu-item:hover, .ui-menu-item:focus-visible { background: var(--color-ui-3); outline: none; }
+  .ui-menu-item:disabled { opacity: 0.45; cursor: not-allowed; background: transparent; }
+  .ui-menu-meta { margin-left: auto; font-family: var(--font-ui-mono); font-size: 0.6875rem; color: var(--color-ui-faint); }
+  .ui-menu-sep { height: 1px; margin: 0.3125rem 0; background: var(--color-ui-line); }
+  .ui-menu-heading { padding: 0.375rem 0.625rem 0.25rem; font-size: 0.6875rem; font-weight: 600; color: var(--color-ui-faint); }
+
+  /* Teclas de atalho */
+  .ui-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.3125rem;
+    border-radius: 0;
+    border: 1px solid var(--color-ui-line-strong);
+    background: var(--color-ui-1);
+    font-family: var(--font-ui-mono);
+    font-size: 0.6875rem;
+    color: var(--color-ui-muted);
+  }
+
+  /* Seções dos painéis laterais */
+  .ui-section { padding: 1rem; border-bottom: 1px solid var(--color-ui-line); }
+  .ui-section-title { margin-bottom: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-ui-text); }
+
+  /* Slider e checkbox */
+  .ui-range { width: 100%; accent-color: var(--color-ui-accent); cursor: pointer; }
+  .ui-check { width: 1rem; height: 1rem; accent-color: var(--color-ui-accent); flex-shrink: 0; cursor: pointer; }
+}
+
+/* Foco sempre visível para teclado */
+:focus-visible { outline: 2px solid var(--color-ui-accent); outline-offset: 2px; }
+.ui-input:focus-visible { outline: none; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Barras de rolagem discretas nos painéis */
+.ui-scroll { scrollbar-width: thin; scrollbar-color: var(--color-ui-line-strong) transparent; }
+/* Barras de rolagem no estilo da grade (finas, retas, na cor das linhas), em todo o Studio: no Windows a barra
+   padrão do navegador (clara e grossa) aparecia ao lado do canvas e destoava */
+* { scrollbar-width: thin; scrollbar-color: var(--color-ui-line-strong) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-ui-line-strong); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #5b6573; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+@keyframes ui-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Flutuação suave do mascote na Tela de Espera — só tem efeito no preview ao vivo/tela cheia;
+   a exportação (JPG) é uma foto estática de um instante qualquer da animação. */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.animate-float-soft {
+  animation: float-soft 3.5s ease-in-out infinite;
+}
+
+/* Barra do topo: sem espaço, as ferramentas da esquerda ficam só com o ícone (ver TopBar) */
+.tb-tools[data-compact='1'] .tb-label-opt,
+.tb-tools[data-compact='2'] .tb-label { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sem transição nenhuma (e não "1ms"): com a propriedade padrão `all`, 1ms fazia TUDO virar
+     transição, inclusive tamanho de letra, e o card media o tamanho antigo ao se encaixar na grade */
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ Telas de acesso (login)
+   Mesmo design system do site do AWS SBG Univali: grade de células quadradas (--cell), linhas
+   da grade no fundo, painéis mesclados, títulos em mono e botões em bloco de 1 célula. Escopo
+   próprio (.sbg-auth) para não misturar com o chrome escuro do estúdio. */
+.sbg-auth {
+  --cols: 8;
+  --cell: calc(100vw / 8);
+  --ink: #161d26;
+  --primary: #ad5cff;
+  --magenta: #ff57e9;
+  --bg: #161d26; --bg-hover: #1d2631; --fg: #ffffff; --muted: #a3a8b3; --line: #2f3742;
+  --mono: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Amazon Ember Display', 'Inter', system-ui, sans-serif;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+@media (min-width: 768px) { .sbg-auth { --cols: 16; --cell: calc(100vw / 16); } }
+@media (min-width: 1280px) { .sbg-auth { --cols: 24; --cell: calc(100vw / 24); } }
+.sbg-auth .t-light { --bg: #ffffff; --bg-hover: #f6f6f8; --fg: #161d26; --muted: #656871; --line: #dedee3; color: var(--fg); }
+.sbg-auth-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  padding-block: var(--cell) calc(var(--cell) * 2);
+}
+.sbg-auth .panel { background-color: var(--bg); box-shadow: inset 1px 1px 0 var(--line); }
+.sbg-auth .display { font-family: var(--mono); font-weight: 400; letter-spacing: -0.01em; font-size: calc(var(--cell) * 0.72); line-height: var(--cell); }
+.sbg-auth .title { font-family: var(--mono); font-weight: 500; font-size: 1.125rem; line-height: 1.35; }
+.sbg-auth .label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.02em; }
+.sbg-auth .muted { color: var(--muted); }
+.sbg-auth .gbtn {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  width: 100%; height: var(--cell); min-height: 48px; padding: 0 calc(var(--cell) * 0.35);
+  font-family: var(--mono); font-size: 0.9rem; font-weight: 500;
+  transition: background-color 150ms, box-shadow 150ms, color 150ms;
+  cursor: pointer;
+}
+.sbg-auth .gbtn:disabled { opacity: 0.55; cursor: not-allowed; }
+.sbg-auth .gbtn-ink { background: var(--ink); color: #fff; }
+.sbg-auth .gbtn-ink:hover:not(:disabled) { background: #232d39; }
+.sbg-auth .gbtn-primary { background: var(--primary); color: var(--ink); }
+.sbg-auth .gbtn-primary:hover:not(:disabled) { background: #bf80ff; }
+.sbg-auth .gbtn-line { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.sbg-auth .gbtn-line:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--fg); }
+.sbg-auth .deco { position: absolute; width: var(--cell); height: var(--cell); }
+/* Células que "acendem" de leve no fundo, como no site */
+@keyframes sbg-flash { 0%, 100% { opacity: 0; } 45%, 55% { opacity: 0.9; } }
+.sbg-auth .flash { position: absolute; width: var(--cell); height: var(--cell); opacity: 0; animation: sbg-flash 7s ease-in-out infinite; }
+
+/* Menu da conta igual ao do site: itens de 1 célula, mono 14px, ícone roxo, linhas entre os itens */
+.acct-menu { position: absolute; z-index: var(--z-popover); top: 100%; right: 0; width: max(100%, calc(var(--k-cell, 64px) * 4)); min-width: 15rem; background: #161d26; border: 1px solid #2f3742; box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.8); animation: ui-pop 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.acct-item { width: 100%; height: var(--k-cell, 56px); display: flex; align-items: center; gap: 12px; padding: 0 16px; font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.02em; color: #fff; text-align: left; transition: background-color 0.15s; }
+.acct-item + .acct-item { border-top: 1px solid #2f3742; }
+.acct-item:hover, .acct-item:focus-visible { background: #1d2631; outline: none; }
+.acct-danger { color: #f87171; }
+.acct-danger:hover { background: rgb(239 68 68 / 0.1); }
+
+/* ---------- Tela inicial: o mesmo sistema de grade do site do AWS SBG Univali ---------- */
+/* Células quadradas (--k-cell = largura / colunas: 24 no computador, 16 no tablet, 8 no celular, medidas em JS),
+   a grade desenhada no fundo da PRÓPRIA seção (rola junto com o conteúdo) e cada bloco posicionado por coluna
+   inicial (--c) e quantidade de colunas (--s) em cada tamanho de tela, como os <Cell> do site. */
+.kit {
+  --k-bg: #161d26;
+  --k-hover: #1d2631;
+  --k-line: #2f3742;
+  --k-muted: #a3a8b3;
+  --k-primary: #ad5cff;
+  background: var(--k-bg);
+  color: #fff;
+}
+.kit-sec {
+  display: grid;
+  grid-template-columns: repeat(var(--k-cols), var(--k-cell));
+  grid-auto-rows: auto;
+  background-color: var(--k-bg);
+  background-image:
+    linear-gradient(to right, var(--k-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--k-line) 1px, transparent 1px);
+  background-size: var(--k-cell) var(--k-cell);
+}
+.kc {
+  position: relative;
+  min-width: 0;
+  --c: var(--c-sm); --s: var(--s-sm); --d: var(--d-sm, block);
+  grid-column: var(--c) / span var(--s);
+  display: var(--d);
+}
+.kc[data-rows] { min-height: calc(var(--k-cell) * var(--rows)); }
+@media (min-width: 768px) { .kc { --c: var(--c-md); --s: var(--s-md); --d: var(--d-md, block); } }
+@media (min-width: 1280px) { .kc { --c: var(--c-lg); --s: var(--s-lg); --d: var(--d-lg, block); } }
+/* Painel = células mescladas: fundo liso (some a grade) com as linhas de cima e da esquerda; o fundo não pinta o
+   último pixel da direita/de baixo, onde fica a linha da célula vizinha (igual ao .panel do site) */
+.kpanel {
+  background-image: linear-gradient(var(--k-fill, var(--k-bg)), var(--k-fill, var(--k-bg)));
+  background-size: calc(100% - 1px) calc(100% - 1px);
+  background-repeat: no-repeat;
+  box-shadow: inset 1px 1px 0 var(--k-line);
+}
+.k-cellh { height: var(--k-cell); }
+.k-cellw { width: var(--k-cell); }
+.k-mono, .k-label { font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; }
+.k-eyebrow { font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--k-primary); }
+.k-muted { color: var(--k-muted); }
+.k-display { font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; letter-spacing: -0.02em; font-size: calc(var(--k-cell) * 0.75); line-height: var(--k-cell); }
+.k-title { font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 1.125rem; line-height: 1.35; }
+/* Card como os do site (Explore): célula do ícone no canto superior esquerdo, título, seta; no hover a cor do formato */
+.k-card { transition: background-color 0.15s, color 0.15s; text-align: left; width: 100%; height: 100%; color: inherit; }
+.k-card:hover, .k-card:focus-visible { --k-fill: var(--accent, var(--k-primary)); color: #161d26; outline: none; }
+.k-card:hover .k-muted, .k-card:focus-visible .k-muted { color: #161d26; }
+.k-file:hover, .k-file:focus-within { --k-fill: var(--accent, var(--k-primary)); color: #161d26; }
+.k-file:hover .k-muted, .k-file:focus-within .k-muted { color: #161d26; }
+.k-dots { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; background: var(--k-hover); box-shadow: inset 1px 0 0 var(--k-line); transition: background-color 0.15s, color 0.15s; }
+/* ⋯: cinza com os pontinhos brancos (também com o card colorido por baixo); sobre ele, o fundo normal e os pontinhos na cor do formato */
+.k-dots:hover, .k-dots:focus-visible, .k-dots[aria-expanded="true"] { background: #161d26; color: var(--accent, var(--k-primary)); outline: none; }
+/* Cards separados por 1 célula inteira embaixo (igual ao espaço de 1 coluna entre eles): o card mantém o tamanho e tudo continua nas linhas da grade */
+.k-below { margin-bottom: var(--k-cell); }
+.k-file .k-icon, .k-card .k-icon { color: var(--accent, var(--k-primary)); transition: background-color 0.15s; }
+.k-card:hover .k-icon, .k-card:focus-visible .k-icon, .k-file:hover .k-icon, .k-file:focus-within .k-icon { background: #161d26; }
+.k-btn { height: 100%; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 calc(var(--k-cell) * 0.35); font-family: 'Amazon Ember Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; background: var(--k-primary); color: #161d26; transition: filter 0.15s; }
+.k-btn:hover { filter: brightness(1.08); }
+.k-btn-line { background: transparent; color: #fff; }
+.k-btn-line:hover { --k-fill: var(--k-hover); filter: none; }
+.k-cellbtn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: inherit; }
+.k-cellbtn:hover { --k-fill: var(--k-hover); }
+.k-input { width: 100%; height: 100%; padding: 0 calc(var(--k-cell) * 0.3); background: transparent; color: #fff; font-size: 14px; outline: none; border: 0; }
+.k-input::placeholder { color: var(--k-muted); }
+.k-select { width: 100%; height: 100%; padding: 0 calc(var(--k-cell) * 0.3); background: transparent; color: #fff; font-size: 13px; border: 0; outline: none; }
+.k-select option { background: #161d26; }
+.k-menu { position: absolute; z-index: 40; top: 100%; right: 0; min-width: calc(var(--k-cell) * 4); background: #161d26; box-shadow: 0 0 0 1px var(--k-line), 0 20px 40px -20px rgb(0 0 0 / 0.8); }
+.k-menu-item { width: 100%; min-height: calc(var(--k-cell) * 0.75); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 13px; text-align: left; color: #fff; }
+.k-menu-item + .k-menu-item { box-shadow: inset 0 1px 0 var(--k-line); }
+.k-menu-item:hover, .k-menu-item:focus-visible { background: var(--k-hover); color: var(--k-primary); outline: none; }
+.k-menu-item[aria-checked="true"] { color: var(--k-primary); }
+.k-menu-label { padding: 10px 16px 6px; font-size: 11px; color: var(--k-muted); }
+.k-tab-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--k-primary); }
+@media (prefers-reduced-motion: reduce) { .k-card, .k-card .k-icon, .k-btn { transition: none; } }

@@ -1,0 +1,124 @@
+name: CI e deploy na AWS
+
+# Pull request: lint + testes + build.
+# Push na main (ou execução manual): os mesmos passos e, se tudo passar, publica o build no bucket S3
+# (e limpa o cache do CloudFront, se configurado). Passo a passo da AWS em docs/DEPLOY-AWS.md.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um deploy por vez: um em andamento termina antes de o próximo começar (PR antigo é cancelado)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Lint, testes e build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - name: CSP igual em _headers e no CloudFront
+        run: node scripts/check-headers.mjs
+      - run: npm test
+      - name: Servidor MCP empacota (a função fica no repositório supabase-aws-sbg)
+        run: npm run build:mcp
+        env:
+          MCP_OUT: ${{ runner.temp }}/studioMcp.js
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_LINKS_URL: ${{ vars.VITE_LINKS_URL }}
+          VITE_AUTH_COOKIE_DOMAIN: ${{ vars.VITE_AUTH_COOKIE_DOMAIN }}
+          VITE_N8N_WEBHOOK_URL: ${{ vars.VITE_N8N_WEBHOOK_URL }}
+          VITE_N8N_CAPTION_WEBHOOK_URL: ${{ vars.VITE_N8N_CAPTION_WEBHOOK_URL }}
+          VITE_N8N_PUBLISH_WEBHOOK_URL: ${{ vars.VITE_N8N_PUBLISH_WEBHOOK_URL }}
+
+      - name: Guardar o build
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Publicar no S3
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # login na AWS por OIDC: não existe chave de acesso guardada no GitHub
+    env:
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - name: Conferir a configuração
+        run: |
+          missing=0
+          for v in AWS_ROLE_ARN AWS_REGION S3_BUCKET; do
+            if [ -z "${!v}" ]; then echo "::error::Falta a variável de repositório $v (Settings → Secrets and variables → Actions → Variables). Veja docs/DEPLOY-AWS.md."; missing=1; fi
+          done
+          exit $missing
+
+      - name: Baixar o build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Entrar na AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Ordem pensada para ninguém ver uma página quebrada: primeiro os arquivos com hash no nome (cache de 1 ano),
+      # depois o resto e, por último, o index.html, que é quem aponta para os arquivos novos.
+      - name: Enviar os arquivos com hash (cache de 1 ano)
+        run: |
+          aws s3 sync dist/assets "s3://$S3_BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
+          if [ -d dist/fonts ]; then aws s3 sync dist/fonts "s3://$S3_BUCKET/fonts" --delete --cache-control "public,max-age=31536000,immutable"; fi
+
+      - name: Enviar o restante (cache de 1 hora) e apagar o que saiu do projeto
+        run: |
+          aws s3 sync dist "s3://$S3_BUCKET" --delete \
+            --exclude "assets/*" --exclude "fonts/*" --exclude "index.html" --exclude "_headers" \
+            --cache-control "public,max-age=3600"
+
+      - name: Enviar o index.html (sem cache)
+        run: aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --cache-control "no-cache" --content-type "text/html; charset=utf-8"
+
+      - name: Limpar o cache do CloudFront
+        if: ${{ env.CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
+
+      - name: Resumo
+        run: |
+          {
+            echo "### Deploy concluído"
+            echo "- Bucket: \`$S3_BUCKET\`"
+            echo "- Commit: \`${{ github.sha }}\`"
+            if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then echo "- CloudFront invalidado: \`$CLOUDFRONT_DISTRIBUTION_ID\`"; fi
+          } >> "$GITHUB_STEP_SUMMARY"

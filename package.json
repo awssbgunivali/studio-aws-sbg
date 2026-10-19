@@ -10,7 +10,7 @@
     "url": "git+https://github.com/HenriqZimer/studio-aws-sbg.git"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5174",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",

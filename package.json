@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HenriqZimer/studio-aws-sbg.git"
+    "url": "git+https://github.com/awssbgunivali/studio-aws-sbg.git"
   },
   "scripts": {
     "dev": "vite --port 5174",

@@ -32,7 +32,7 @@
 
 Um studio "o que você vê é o que sai" (WYSIWYG) para o time de cada grupo AWS SBG produzir todo o material sem depender de ferramenta de design: divulgação de eventos, conteúdo educativo sobre AWS e nuvem, banner para mural, tela de espera do evento, slides de palestra, certificados e a página de links do grupo.
 
-Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center (e do [site](https://github.com/HenriqZimer/site-aws-sbg)): o que você monta no studio tem o mesmo visual do site.
+Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center (e do [site](https://github.com/awssbgunivali/site-aws-sbg)): o que você monta no studio tem o mesmo visual do site.
 
 - **Sem instalar nada**: roda no navegador; projetos salvos na nuvem automaticamente.
 - **Mesmas contas do site**: login por GitHub/Google no mesmo Supabase, com os cargos que o líder define **em cada grupo**.
@@ -104,7 +104,7 @@ O Studio abre numa **tela inicial** com todos os arquivos, pastas (Projetos) e a
 - **Arquivos com autoria**: cada arquivo mostra quem criou e quem editou por último (com foto). Os arquivos ficam organizados em pastas (Projetos) e a lixeira guarda o que foi apagado.
 - **Concorrência segura**: o salvamento na nuvem é otimista, então duas pessoas editando o mesmo arquivo não sobrescrevem uma à outra sem aviso.
 - **Aprovação de arquivos**: o autor pede aprovação e o líder aprova ou pede ajustes.
-- **Tarefas** (líder e core): quadro simples *Aguardando → Em andamento → Em aprovação → Finalizada*, em tempo real, com título, descrição, tipo (tarefa, correção, ideia), categoria, prioridade, prazo, responsável, projeto, imagens (dá para colar um print) e comentários. Quem termina envia para aprovação; só o líder finaliza. Tabelas no repositório [supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg) (`20261110000000_studio.sql`).
+- **Tarefas** (líder e core): quadro simples *Aguardando → Em andamento → Em aprovação → Finalizada*, em tempo real, com título, descrição, tipo (tarefa, correção, ideia), categoria, prioridade, prazo, responsável, projeto, imagens (dá para colar um print) e comentários. Quem termina envia para aprovação; só o líder finaliza. Tabelas no repositório [supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg) (`20261110000000_studio.sql`).
 - **Aprovação de publicações**: o core team envia o post; o líder recebe aviso (e-mail e painel do site), confere a **pré-visualização fiel do Instagram e do LinkedIn** no site e aprova (entra na fila no horário escolhido) ou pede ajustes com motivo.
 - O banco (RLS) impõe tudo isso: nem a interface nem uma chamada direta contornam os cargos, nem o isolamento entre grupos (há testes: `npm run test:db` no repositório do Supabase).
 
@@ -133,7 +133,7 @@ Configuração (contas, tokens, n8n): **[docs/PUBLICAR-REDES.md](docs/PUBLICAR-R
 
 ## Integração com o site
 
-O Studio e o [site](https://github.com/HenriqZimer/site-aws-sbg) são dois apps sobre o **mesmo projeto Supabase** ([supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg)):
+O Studio e o [site](https://github.com/awssbgunivali/site-aws-sbg) são dois apps sobre o **mesmo projeto Supabase** ([supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg)):
 
 - **Evento do site**: escolha um evento cadastrado no Dashboard e o studio preenche capa, um slide por palestrante (com foto e LinkedIn), agenda e tela de espera.
 - **Apoiadores dinâmicos**: quem é cadastrado em *Apoiadores* no Dashboard entra sozinho no slide de apoiadores dos carrosséis; dá para somar logos avulsas.
@@ -163,7 +163,7 @@ O Studio e o [site](https://github.com/HenriqZimer/site-aws-sbg) são dois apps 
 Pré-requisito: **Node 22**.
 
 ```bash
-git clone git@github.com:HenriqZimer/studio-aws-sbg.git
+git clone git@github.com:awssbgunivali/studio-aws-sbg.git
 cd studio-aws-sbg
 npm ci
 cp .env.example .env   # preencha (tabela abaixo)
@@ -193,7 +193,7 @@ npm run dev            # http://localhost:5173
 
 Todas as `VITE_*` entram no código publicado: use só valores públicos. No Supabase, em **Authentication → URL Configuration → Redirect URLs**, adicione o endereço onde o Studio roda.
 
-O banco (grupos, cargos, `studio_projects`, pastas, tarefas, `social_posts`, links...) vem das migrations do repositório [supabase-aws-sbg](https://github.com/HenriqZimer/supabase-aws-sbg): aplique **todas** (`npm run db:push` lá), em especial `20261110000000_studio.sql`, e publique as funções `send-certificate`, `notify-publication` e `studio-mcp`. Quem usa o Studio precisa de um cargo (líder, core ou palestrante) em algum grupo; o líder dá o cargo no Dashboard do site.
+O banco (grupos, cargos, `studio_projects`, pastas, tarefas, `social_posts`, links...) vem das migrations do repositório [supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg): aplique **todas** (`npm run db:push` lá), em especial `20261110000000_studio.sql`, e publique as funções `send-certificate`, `notify-publication` e `studio-mcp`. Quem usa o Studio precisa de um cargo (líder, core ou palestrante) em algum grupo; o líder dá o cargo no Dashboard do site.
 
 ## Deploy na AWS
 

@@ -10,9 +10,8 @@ import { getBase64Image } from '../utils/image';
 const COLUMNS = 'id, name, logo, logo_bg, url, sort_order, tier, created_at';
 
 /**
- * URL absoluta da logo: completa, caminho do site (/sponsors/x.svg) ou caminho no bucket "sponsors".
- * As logos do cadastro inicial (/sponsors/...) também ficam em public/sponsors deste app: lidas daqui, na mesma origem,
- * funcionam sem CORS e sem depender de o site estar no ar ou de VITE_SITE_URL. Logos novas ficam no bucket do Supabase.
+ * URL absoluta da logo: completa, caminho local (/x.svg, legado) ou caminho no bucket "sponsors" (o normal: as logos
+ * ficam no Supabase, não neste repositório).
  */
 export function sponsorLogoUrl(logo) {
   if (/^https?:\/\//.test(logo)) return logo;

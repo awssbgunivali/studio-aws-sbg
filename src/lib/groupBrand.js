@@ -2,14 +2,14 @@ import { currentGroup } from './group';
 import { SITE_URL } from './access';
 
 // Textos padrão dos materiais (nome do grupo, hashtag, local, redes...) vêm do GRUPO em uso: o líder já cadastrou isso
-// no painel do site, então nada de "Univali" fixo no código. Cada função lê o grupo na hora de criar o slide.
+// no painel do site, então nada de nome de grupo fixo no código. Cada função lê o grupo na hora de criar o slide.
 
 const clean = (v) => String(v ?? '').trim();
 /** Último trecho do caminho de uma URL (https://instagram.com/x/ -> x) */
 const lastSegment = (url) => {
   try { return decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop() || ''); } catch { return ''; }
 };
-/** Só letras e números, sem acento: "Univali Itajaí" -> "UnivaliItajai" */
+/** Só letras e números, sem acento: "Meu Grupo SP" -> "MeuGrupoSP" */
 const compact = (text) => clean(text).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '');
 const stripProtocol = (url) => clean(url).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -39,9 +39,9 @@ export function groupBrand(group = currentGroup()) {
   return {
     name,
     short,
-    /** #AWSSBGUnivali: hashtag do grupo */
+    /** #AWSSBGMeuGrupo: hashtag do grupo */
     tag: `#AWSSBG${compact(short)}`,
-    /** "Univali · Itajaí" */
+    /** "Faculdade · Cidade" */
     place: [clean(g.institution), clean(g.city)].filter(Boolean).join(' · '),
     instagram: insta ? `@${insta.replace(/^@/, '')}` : '',
     linkedin,

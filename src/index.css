@@ -8,7 +8,7 @@
    coisa mais clara da tela. Um único acento (o azul do site) só em ação principal, seleção e
    foco. Os cards exportados NÃO usam nada daqui — eles têm o próprio design (data/theme.js). */
 @theme {
-  /* Identidade do kit AWS Builder Center / site do AWS SBG Univali: tinta #161d26, linhas #2f3742, roxo #ad5cff,
+  /* Identidade do kit AWS Builder Center / site do AWS Student Builder Groups: tinta #161d26, linhas #2f3742, roxo #ad5cff,
      Amazon Ember (Display no texto, Mono nos títulos) e cantos retos, como as células da grade */
   --color-ui-0: #10151c;   /* fundo do palco (em volta do canvas) */
   --color-ui-1: #161d26;   /* painéis e barras */
@@ -289,7 +289,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ Telas de acesso (login)
-   Mesmo design system do site do AWS SBG Univali: grade de células quadradas (--cell), linhas
+   Mesmo design system do site do AWS Student Builder Groups: grade de células quadradas (--cell), linhas
    da grade no fundo, painéis mesclados, títulos em mono e botões em bloco de 1 célula. Escopo
    próprio (.sbg-auth) para não misturar com o chrome escuro do studio. */
 .sbg-auth {
@@ -353,7 +353,7 @@ body {
 .acct-danger { color: #f87171; }
 .acct-danger:hover { background: rgb(239 68 68 / 0.1); }
 
-/* ---------- Tela inicial: o mesmo sistema de grade do site do AWS SBG Univali ---------- */
+/* ---------- Tela inicial: o mesmo sistema de grade do site do AWS Student Builder Groups ---------- */
 /* Células quadradas (--k-cell = largura / colunas: 24 no computador, 16 no tablet, 8 no celular, medidas em JS),
    a grade desenhada no fundo da PRÓPRIA seção (rola junto com o conteúdo) e cada bloco posicionado por coluna
    inicial (--c) e quantidade de colunas (--s) em cada tamanho de tela, como os <Cell> do site. */

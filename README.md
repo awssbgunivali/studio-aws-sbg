@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="public/studio-icon.svg" alt="Studio AWS SBG" width="72" />
-
 # Studio · AWS Student Builder Groups
 
 **O studio de criação do seu AWS Student Builder Group:** carrosséis, banners, apresentações, certificados e página de links, com **publicação direta no Instagram e no LinkedIn**. Tudo no navegador. Um só app para **vários grupos**: cada grupo vê e edita só o que é dele.
@@ -225,6 +223,12 @@ docs/                            # Publicar nas redes, marca e deploy na AWS
 ## Contribuindo
 
 Veja o [CONTRIBUTING.md](CONTRIBUTING.md) e o [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Antes do pull request: `npm run lint && npm test && npm run build` (é o que o CI roda). Segurança: [SECURITY.md](SECURITY.md).
+
+## Créditos
+
+Os ícones de redes sociais vêm do [Font Awesome Free](https://fontawesome.com) (Brands), licença
+[CC BY 4.0](https://fontawesome.com/license/free). Os desenhos de GitHub e Google, no login, são do
+[Simple Icons](https://simpleicons.org) (CC0).
 
 ## Licença
 

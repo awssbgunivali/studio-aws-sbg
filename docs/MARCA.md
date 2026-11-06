@@ -30,6 +30,12 @@ criam (crie no painel: *Storage → New bucket → `brand`, público*). Estrutur
 `bracket-smile-double`. Para conferir, abra
 `https://<seu-projeto>.supabase.co/storage/v1/object/public/brand/icons/bolt-mint.svg`: se aparecer o raio verde, está certo.
 
+## Ícone do programa e favicon
+
+O chip do programa (`site/sbg-icon.svg`) e o favicon do Studio (`studio/studio-icon.svg`) também ficam no bucket `brand`,
+não no repositório (a migration `20261112000000_brand_bucket.sql` do supabase-aws-sbg cria o bucket). Sem os arquivos,
+o chip vira um quadrado e o favicon some, sem erro.
+
 ## Mascote do grupo
 
 O mascote (personagem do grupo) **não** é um arquivo do repositório: cada grupo cadastra o seu no Dashboard do site

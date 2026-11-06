@@ -178,6 +178,8 @@ export function loadGoogleFont(fontFamilyValue) {
 
 // Cria/atualiza a regra @font-face para a fonte customizada enviada pelo usuário.
 export function applyCustomFontFace(base64Font) {
+  // Só aceita a fonte enviada em base64 (data:font/... ou data:application/font...): um arquivo de projeto alheio não injeta CSS
+  if (!/^data:(font|application)\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(String(base64Font))) return;
   let styleNode = document.getElementById('custom-font-style');
   if (!styleNode) {
     styleNode = document.createElement('style');

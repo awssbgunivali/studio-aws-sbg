@@ -34,7 +34,7 @@ criam (crie no painel: *Storage → New bucket → `brand`, público*). Estrutur
 
 O chip do programa (`site/sbg-icon.svg`) e o favicon do Studio (`studio/studio-icon.svg`) também ficam no bucket `brand`,
 não no repositório (a migration `20261112000000_brand_bucket.sql` do supabase-aws-sbg cria o bucket). Sem os arquivos,
-o chip vira um quadrado e o favicon some, sem erro.
+o chip e o favicon simplesmente não aparecem, sem erro.
 
 ## Mascote do grupo
 

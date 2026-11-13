@@ -6,7 +6,6 @@
 
 > **Projeto da comunidade, não oficial.** Este projeto é feito por estudantes e voluntários da comunidade AWS Student Builder Groups. Não é um produto oficial da AWS, nem é mantido ou endossado pela Amazon Web Services. AWS e Amazon Web Services são marcas da Amazon.com, Inc. ou de suas afiliadas.
 
-
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -42,16 +41,16 @@ Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center
 
 ## Formatos
 
-| Formato | Para quê | Saída |
-|---------|----------|-------|
-| **Evento** | Capa, palestrantes, agenda, apoiadores e chamada final (post 4:5) | JPG/PNG, `.zip`, PDF |
-| **Conteúdo** | Carrossel educativo: capa, tópicos e chamada final (post 4:5) | JPG/PNG, `.zip`, PDF |
-| **Banner do Grupo** | Folha A4 com QR code para imprimir e colar em mural | PDF/imagem em alta resolução (2×) |
-| **Banner do Meetup** | Banner horizontal **1200×685**, na proporção da capa do evento no Meetup (serve também para o Student Community Day): chamada, título, data, local, etiquetas e faixa de apoiadores (do evento do site) | JPG/PNG |
-| **Tela de Espera** | 16:9 para o telão antes do evento, com modo tela cheia | Imagem / tela cheia |
-| **Apresentação** | Slides 16:9 de palestra (capa, seção, tópicos, imagem, código, comparação, destaque, encerramento), notas do apresentador e modo **Apresentar** (F5) | PDF e PowerPoint (`.pptx`, com as notas) |
-| **Certificado** | A4 com o nome de cada participante, texto com `{evento}`, `{data}`, `{local}`, `{horas}` e até 2 assinaturas | `.zip` de PDFs ou **e-mail** (um PDF por pessoa) |
-| **Página de links** | O "link na bio" do grupo, com blocos, agendamento de links e prévia em celular/desktop | Publicada em `<site>/<grupo>/links` |
+| Formato              | Para quê                                                                                                                                                                                                | Saída                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| **Evento**           | Capa, palestrantes, agenda, apoiadores e chamada final (post 4:5)                                                                                                                                       | JPG/PNG, `.zip`, PDF                             |
+| **Conteúdo**         | Carrossel educativo: capa, tópicos e chamada final (post 4:5)                                                                                                                                           | JPG/PNG, `.zip`, PDF                             |
+| **Banner do Grupo**  | Folha A4 com QR code para imprimir e colar em mural                                                                                                                                                     | PDF/imagem em alta resolução (2×)                |
+| **Banner do Meetup** | Banner horizontal **1200×685**, na proporção da capa do evento no Meetup (serve também para o Student Community Day): chamada, título, data, local, etiquetas e faixa de apoiadores (do evento do site) | JPG/PNG                                          |
+| **Tela de Espera**   | 16:9 para o telão antes do evento, com modo tela cheia                                                                                                                                                  | Imagem / tela cheia                              |
+| **Apresentação**     | Slides 16:9 de palestra (capa, seção, tópicos, imagem, código, comparação, destaque, encerramento), notas do apresentador e modo **Apresentar** (F5)                                                    | PDF e PowerPoint (`.pptx`, com as notas)         |
+| **Certificado**      | A4 com o nome de cada participante, texto com `{evento}`, `{data}`, `{local}`, `{horas}` e até 2 assinaturas                                                                                            | `.zip` de PDFs ou **e-mail** (um PDF por pessoa) |
+| **Página de links**  | O "link na bio" do grupo, com blocos, agendamento de links e prévia em celular/desktop                                                                                                                  | Publicada em `<site>/<grupo>/links`              |
 
 ### Editor
 
@@ -78,15 +77,15 @@ Tudo é desenhado numa **grade de células** no estilo do kit AWS Builder Center
 
 Quem tem cargo em mais de um grupo (líder de um, core team de outro...) escolhe **o grupo em uso** no menu da conta; a página recarrega naquele grupo, e o cargo vale **no grupo**. O seletor lista só os grupos em que a pessoa tem cargo: o administrador da plataforma não vira líder de todos (para mexer num grupo no Studio, ele precisa ser líder ou core dele).
 
-| O que é do grupo | Como fica separado |
-|------------------|--------------------|
-| Projetos, pastas, lixeira, tarefas, comentários e imagens das tarefas | Tabelas com `group_id` e RLS por cargo no grupo |
-| Página de links e a aparência dela | Uma por grupo (`link_page`), lida pelo público só pela função `get_public_links(grupo)` |
-| Fila de publicações e as mídias | `social_posts` do grupo; as mídias ficam em `social/<id do grupo>/` e o banco só aceita URLs dessa pasta |
-| Tokens do Claude (MCP) | Um token vale para **um** grupo |
-| E-mail dos certificados e dos avisos | O servidor de e-mail **do próprio grupo** (o líder cadastra em *Dashboard → Comunicados*) |
-| Textos padrão dos materiais (nome, hashtag, local, redes, mascote, QR) | Lidos do cadastro do grupo, nunca fixos no código |
-| Rascunho salvo no navegador | Um por conta **e grupo** |
+| O que é do grupo                                                       | Como fica separado                                                                                       |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Projetos, pastas, lixeira, tarefas, comentários e imagens das tarefas  | Tabelas com `group_id` e RLS por cargo no grupo                                                          |
+| Página de links e a aparência dela                                     | Uma por grupo (`link_page`), lida pelo público só pela função `get_public_links(grupo)`                  |
+| Fila de publicações e as mídias                                        | `social_posts` do grupo; as mídias ficam em `social/<id do grupo>/` e o banco só aceita URLs dessa pasta |
+| Tokens do Claude (MCP)                                                 | Um token vale para **um** grupo                                                                          |
+| E-mail dos certificados e dos avisos                                   | O servidor de e-mail **do próprio grupo** (o líder cadastra em _Dashboard → Comunicados_)                |
+| Textos padrão dos materiais (nome, hashtag, local, redes, mascote, QR) | Lidos do cadastro do grupo, nunca fixos no código                                                        |
+| Rascunho salvo no navegador                                            | Um por conta **e grupo**                                                                                 |
 
 Eventos, galeria e apoiadores também são lidos só do grupo em uso (mais os apoiadores gerais da plataforma, como a AWS).
 
@@ -94,17 +93,17 @@ Eventos, galeria e apoiadores também são lidos só do grupo em uso (mais os ap
 
 O Studio abre numa **tela inicial** com todos os arquivos, pastas (Projetos) e a página de Links (para líder e core).
 
-| Cargo | Acesso |
-|-------|--------|
-| **Líder** | Todos os formatos, publica e agenda direto, **aprova** as publicações do core team |
-| **Core team** | Todos os formatos; envia as publicações para o líder aprovar |
-| **Palestrante** | Só Apresentação |
-| **Membro** | Sem acesso (vê como pedir liberação) |
+| Cargo           | Acesso                                                                             |
+| --------------- | ---------------------------------------------------------------------------------- |
+| **Líder**       | Todos os formatos, publica e agenda direto, **aprova** as publicações do core team |
+| **Core team**   | Todos os formatos; envia as publicações para o líder aprovar                       |
+| **Palestrante** | Só Apresentação                                                                    |
+| **Membro**      | Sem acesso (vê como pedir liberação)                                               |
 
 - **Arquivos com autoria**: cada arquivo mostra quem criou e quem editou por último (com foto). Os arquivos ficam organizados em pastas (Projetos) e a lixeira guarda o que foi apagado.
 - **Concorrência segura**: o salvamento na nuvem é otimista, então duas pessoas editando o mesmo arquivo não sobrescrevem uma à outra sem aviso.
 - **Aprovação de arquivos**: o autor pede aprovação e o líder aprova ou pede ajustes.
-- **Tarefas** (líder e core): quadro simples *Aguardando → Em andamento → Em aprovação → Finalizada*, em tempo real, com título, descrição, tipo (tarefa, correção, ideia), categoria, prioridade, prazo, responsável, projeto, imagens (dá para colar um print) e comentários. Quem termina envia para aprovação; só o líder finaliza. Tabelas no repositório [supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg) (`20261110000000_studio.sql`).
+- **Tarefas** (líder e core): quadro simples _Aguardando → Em andamento → Em aprovação → Finalizada_, em tempo real, com título, descrição, tipo (tarefa, correção, ideia), categoria, prioridade, prazo, responsável, projeto, imagens (dá para colar um print) e comentários. Quem termina envia para aprovação; só o líder finaliza. Tabelas no repositório [supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg) (`20261110000000_studio.sql`).
 - **Aprovação de publicações**: o core team envia o post; o líder recebe aviso (e-mail e painel do site), confere a **pré-visualização fiel do Instagram e do LinkedIn** no site e aprova (entra na fila no horário escolhido) ou pede ajustes com motivo.
 - O banco (RLS) impõe tudo isso: nem a interface nem uma chamada direta contornam os cargos, nem o isolamento entre grupos (há testes: `npm run test:db` no repositório do Supabase).
 
@@ -136,27 +135,27 @@ Configuração (contas, tokens, n8n): **[docs/PUBLICAR-REDES.md](docs/PUBLICAR-R
 O Studio e o [site](https://github.com/awssbgunivali/site-aws-sbg) são dois apps sobre o **mesmo projeto Supabase** ([supabase-aws-sbg](https://github.com/awssbgunivali/supabase-aws-sbg)):
 
 - **Evento do site**: escolha um evento cadastrado no Dashboard e o studio preenche capa, um slide por palestrante (com foto e LinkedIn), agenda e tela de espera.
-- **Apoiadores dinâmicos**: quem é cadastrado em *Apoiadores* no Dashboard entra sozinho no slide de apoiadores dos carrosséis; dá para somar logos avulsas.
+- **Apoiadores dinâmicos**: quem é cadastrado em _Apoiadores_ no Dashboard entra sozinho no slide de apoiadores dos carrosséis; dá para somar logos avulsas.
 - **Fotos e assets**: a galeria do site também é a biblioteca de imagens do Studio (inclusive o que fica fora da galeria pública).
 - **Perfil**: apresentações novas já saem com nome, foto, cargo e contatos de quem está logado.
-- **Meus materiais**: **Exportar → Enviar para o meu painel** manda PDF, PowerPoint e imagens para um bucket privado; no site, em *Dashboard → Meus materiais do Studio*, a pessoa baixa e reabre o projeto (`?projeto=<id>`).
-- **E-mail (certificados e avisos)**: usa o MESMO servidor de e-mail que o líder já configurou no site (*Dashboard → Comunicados*), um por grupo. Não há nada para configurar de novo no Studio; a senha fica criptografada no banco e só as Edge Functions a leem.
+- **Meus materiais**: **Exportar → Enviar para o meu painel** manda PDF, PowerPoint e imagens para um bucket privado; no site, em _Dashboard → Meus materiais do Studio_, a pessoa baixa e reabre o projeto (`?projeto=<id>`).
+- **E-mail (certificados e avisos)**: usa o MESMO servidor de e-mail que o líder já configurou no site (_Dashboard → Comunicados_), um por grupo. Não há nada para configurar de novo no Studio; a senha fica criptografada no banco e só as Edge Functions a leem.
 - **Login único** entre os dois com `VITE_AUTH_COOKIE_DOMAIN`.
 
 ## Tecnologias
 
-| Ferramenta | Uso |
-|------------|-----|
-| [React 19](https://react.dev) + [Vite 8](https://vitejs.dev) | Interface e build |
-| [Tailwind CSS 4](https://tailwindcss.com) | Estilos |
-| [Supabase](https://supabase.com) | Login, cargos, projetos, fila de publicação e arquivos |
-| [n8n](https://n8n.io) | Publicação no Instagram/LinkedIn e geração de legenda com IA |
-| [html-to-image](https://github.com/bubkoo/html-to-image) | Exportação do canvas como imagem |
-| [jsPDF](https://github.com/parallax/jsPDF) | PDF (post de documento do LinkedIn, certificados) |
-| [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) | Apresentação em `.pptx` |
-| [fflate](https://github.com/101arrowz/fflate) | Carrossel em `.zip` |
-| [Vitest](https://vitest.dev) + [oxlint](https://oxc.rs) | Testes e lint |
-| GitHub Actions + AWS S3/CloudFront | CI e deploy |
+| Ferramenta                                                   | Uso                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| [React 19](https://react.dev) + [Vite 8](https://vitejs.dev) | Interface e build                                            |
+| [Tailwind CSS 4](https://tailwindcss.com)                    | Estilos                                                      |
+| [Supabase](https://supabase.com)                             | Login, cargos, projetos, fila de publicação e arquivos       |
+| [n8n](https://n8n.io)                                        | Publicação no Instagram/LinkedIn e geração de legenda com IA |
+| [html-to-image](https://github.com/bubkoo/html-to-image)     | Exportação do canvas como imagem                             |
+| [jsPDF](https://github.com/parallax/jsPDF)                   | PDF (post de documento do LinkedIn, certificados)            |
+| [PptxGenJS](https://gitbrent.github.io/PptxGenJS/)           | Apresentação em `.pptx`                                      |
+| [fflate](https://github.com/101arrowz/fflate)                | Carrossel em `.zip`                                          |
+| [Vitest](https://vitest.dev) + [oxlint](https://oxc.rs)      | Testes e lint                                                |
+| GitHub Actions + AWS S3/CloudFront                           | CI e deploy                                                  |
 
 ## Rodando localmente
 
@@ -170,26 +169,26 @@ cp .env.example .env   # preencha (tabela abaixo)
 npm run dev            # http://localhost:5173
 ```
 
-| Comando | O que faz |
-|---------|-----------|
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Gera `dist/` |
-| `npm run preview` | Serve o build localmente |
-| `npm run lint` | oxlint |
-| `npm test` | Testes (Vitest) |
+| Comando           | O que faz                   |
+| ----------------- | --------------------------- |
+| `npm run dev`     | Servidor de desenvolvimento |
+| `npm run build`   | Gera `dist/`                |
+| `npm run preview` | Serve o build localmente    |
+| `npm run lint`    | oxlint                      |
+| `npm test`        | Testes (Vitest)             |
 
 ### Variáveis de ambiente
 
-| Variável | Para quê | Obrigatória |
-|----------|----------|-------------|
-| `VITE_SUPABASE_URL` | URL do projeto Supabase (o mesmo do site) | sim |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Chave pública do Supabase | sim |
-| `VITE_SITE_URL` | Endereço do site (botão "Voltar ao site" e QR codes dos materiais) | recomendada |
-| `VITE_LINKS_URL` | Endereço público da página de links (padrão: `VITE_SITE_URL` + `/<grupo>/links`) | não |
-| `VITE_PLATFORM_NAME` | Nome da plataforma nas telas de login | não |
-| `VITE_AUTH_COOKIE_DOMAIN` | Login único com o site (mesmo valor nos dois) | não |
-| `VITE_N8N_WEBHOOK_URL` | Webhook do n8n: publicação nas redes e legenda com IA (o carrossel com IA agora é pelo Claude: [docs/MCP.md](docs/MCP.md)) | para publicação |
-| `VITE_N8N_CAPTION_WEBHOOK_URL`, `VITE_N8N_PUBLISH_WEBHOOK_URL` | Só se forem endereços diferentes do principal | não |
+| Variável                                                       | Para quê                                                                                                                   | Obrigatória     |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `VITE_SUPABASE_URL`                                            | URL do projeto Supabase (o mesmo do site)                                                                                  | sim             |
+| `VITE_SUPABASE_PUBLISHABLE_KEY`                                | Chave pública do Supabase                                                                                                  | sim             |
+| `VITE_SITE_URL`                                                | Endereço do site (botão "Voltar ao site" e QR codes dos materiais)                                                         | recomendada     |
+| `VITE_LINKS_URL`                                               | Endereço público da página de links (padrão: `VITE_SITE_URL` + `/<grupo>/links`)                                           | não             |
+| `VITE_PLATFORM_NAME`                                           | Nome da plataforma nas telas de login                                                                                      | não             |
+| `VITE_AUTH_COOKIE_DOMAIN`                                      | Login único com o site (mesmo valor nos dois)                                                                              | não             |
+| `VITE_N8N_WEBHOOK_URL`                                         | Webhook do n8n: publicação nas redes e legenda com IA (o carrossel com IA agora é pelo Claude: [docs/MCP.md](docs/MCP.md)) | para publicação |
+| `VITE_N8N_CAPTION_WEBHOOK_URL`, `VITE_N8N_PUBLISH_WEBHOOK_URL` | Só se forem endereços diferentes do principal                                                                              | não             |
 
 Todas as `VITE_*` entram no código publicado: use só valores públicos. No Supabase, em **Authentication → URL Configuration → Redirect URLs**, adicione o endereço onde o Studio roda.
 

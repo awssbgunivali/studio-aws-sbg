@@ -1,0 +1,11 @@
+// Deploy do Studio na Cloudflare (Worker + Static Assets). O nome precisa ser o MESMO do Worker no painel.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-aws-sbg",
+  "compatibility_date": "2026-09-28",
+  "assets": {
+    "directory": "./dist",
+    // SPA (React Router): qualquer rota devolve o index.html em vez de 404 ao recarregar a página
+    "not_found_handling": "single-page-application"
+  }
+}
